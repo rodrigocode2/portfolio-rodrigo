@@ -31,6 +31,23 @@
     /* se a varredura nao completar, folga total */
     setTimeout(function() { revelarTudo(); }, 75000);
 
+    /* ---------- botao de play do video (aparece quando esta parado) ---------- */
+    (function ligarVideo() {
+        var v = document.getElementById("demo-video"),
+            card = document.getElementById("hero-card"),
+            b = document.getElementById("demo-play");
+        if (!v || !card) return;
+        function sync() { card.classList.toggle("sem-video", v.paused); }
+        v.addEventListener("play", sync);
+        v.addEventListener("pause", sync);
+        v.addEventListener("loadeddata", sync);
+        if (b) b.addEventListener("click", function() {
+            var r = v.play();
+            if (r && r.catch) r.catch(function() {});
+        });
+        sync();
+    })();
+
     if (reduce) { revelarTudo(); return; }
 
     /* ---------- textos que cada seta vai DIGITAR ---------- */
@@ -44,6 +61,42 @@
         "serv-title": "O QUE EU FAÇO.",
         "form-title": "FORMAÇÃO."
     };
+
+    /* ---------- CELULAR / TELA DE TOQUE: sem coreografia das setas ----------
+       Os textos ja aparecem prontos e cada bloco surge suavemente ao rolar. */
+    var movel = matchMedia("(max-width: 960px), (pointer: coarse)").matches;
+    if (movel) {
+        Object.keys(TEXTO).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = TEXTO[id];
+        });
+        if (layer) layer.style.display = "none";
+        var dockEl = document.getElementById("dock");
+        if (dockEl) dockEl.style.display = "none";
+
+        if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function(es) {
+                es.forEach(function(e) {
+                    if (e.isIntersecting) { e.target.classList.add("active"); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+            blocos.forEach(function(b) { io.observe(b); });
+
+            /* video: toca quando aparece na tela, pausa quando sai */
+            var vid = document.getElementById("demo-video");
+            if (vid) {
+                new IntersectionObserver(function(es) {
+                    es.forEach(function(e) {
+                        if (e.isIntersecting) { var r = vid.play(); if (r && r.catch) r.catch(function() {}); }
+                        else vid.pause();
+                    });
+                }, { threshold: 0.5 }).observe(vid);
+            }
+        } else {
+            revelarTudo();
+        }
+        return;
+    }
 
     /* ---------- ORBITA NO CANTO: quando nao tem tarefa, a seta roda no dock ---------- */
     var CONTROLE = 0; /* quem esta no controle (orbita) */
