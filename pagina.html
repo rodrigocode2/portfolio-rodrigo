@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodrigo Nunes — Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="grid-bg"></div>
+    <div id="cursor-layer"></div>
+    <div id="progress" aria-hidden="true">
+        <span data-pg="hero">Hero</span>
+        <span data-pg="trabalhos">Trabalhos</span>
+        <span data-pg="premios">Prêmios</span>
+        <span data-pg="processo">Processo</span>
+        <span data-pg="jornada">Jornada</span>
+        <span data-pg="servicos">Serviços</span>
+        <span data-pg="formacao">Formação</span>
+        <span data-pg="contato">Contato</span>
+    </div>
+
+    <div id="dock" aria-hidden="true"><span class="dock-label">standby</span></div>
+
+    <header class="hud-header">
+        <div class="logo">RODRIGO<span>.DEV</span></div>
+        <div class="hud-controls">
+            <button id="btn-unlock" class="hud-btn">Desbloquear construção</button>
+            <button id="btn-restart" class="hud-btn">Reiniciar varredura</button>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero-sec">
+        <img class="hero-bg" src="img/foto.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <div class="hero-veu"></div>
+        <div class="hero-grid">
+            <div>
+                <p class="kicker reveal" id="hero-kicker">CIÊNCIA DA COMPUTAÇÃO · UDF · BRASÍLIA, DF</p>
+                <h1 class="title" id="hero-title"></h1>
+                <p class="desc reveal" id="hero-desc">Desenvolvedor em formação, com projetos reais em produção: dois sistemas próprios no ar e dois bancos de dados relacionais em uso. Python, C, JavaScript e varios SGBDs.</p>
+                <div class="badges reveal" id="hero-badges">
+                    <span class="hot">Python</span><span>C</span><span class="hot">JavaScript</span>
+                    <span>PostgreSQL 17</span><span>Supabase</span><span>Vercel</span><span>Git</span>
+                </div>
+                <div class="stats reveal" id="hero-stats">
+                    <div class="stat"><b>6</b><small>Projetos</small></div>
+                    <div class="stat"><b>2</b><small>Semestres</small></div>
+                    <div class="stat"><b>17</b><small>Disciplinas</small></div>
+                    <div class="stat"><b>57</b><small>Tabelas em BD</small></div>
+                </div>
+            </div>
+            <!-- QUADRADO DA SETINHA: a seta vai aqui, clica, e o video abre -->
+            <div class="hero-card reveal" id="hero-card">
+                <video id="demo-video" class="demo" muted loop playsinline controls preload="metadata" aria-label="Rodrigo escrevendo código no VS Code">
+        <source src="img/video.mp4" type="video/mp4">
+      </video>
+                <button class="demo-play" id="demo-play" aria-label="Tocar o vídeo">▶</button>
+                <button class="demo-play" id="demo-play" aria-label="Tocar o vídeo">▶</button>
+
+                <span class="demo-cap">Demonstração · escrevendo código no VS Code</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TRABALHOS ============ -->
+    <section id="trabalhos">
+        <p class="kicker reveal" id="projects-kicker">01 / TRABALHOS EM DESTAQUE</p>
+        <h2 class="sectitle" id="projects-title"></h2>
+        <div class="projects-grid">
+            <article class="project-card reveal" id="proj-1">
+                <div class="project-thumb"><img class="shot" src="img/proj-1.jpg" alt="" onerror="this.style.display='none'"><span class="shot-num">01</span></div>
+                <h3><b>01</b> Projeto Academia</h3>
+                <p>Sistema de gestão para academia: treinos, evolução do aluno, catraca de acesso e financeiro.</p>
+                <span class="pcat">Web · JavaScript · No ar</span>
+            </article>
+            <article class="project-card reveal" id="proj-2">
+                <div class="project-thumb"><img class="shot" src="img/proj-2.jpg" alt="" onerror="this.style.display='none'"><span class="shot-num">02</span></div>
+                <h3><b>02</b> Agenda para Salão</h3>
+                <p>Agendamento, caixa, comissões e controle de clientes, com autenticação e banco relacional.</p>
+                <span class="pcat">Sistemas · JavaScript · No ar</span>
+            </article>
+            <article class="project-card reveal" id="proj-3">
+                <div class="project-thumb"><img class="shot" src="img/proj-3.jpg" alt="" onerror="this.style.display='none'"><span class="shot-num">03</span></div>
+                <h3><b>03</b> Engenharia de Prompt</h3>
+                <p>Estudo de técnicas de Prompt Engineering e integração de aplicações com LLMs.</p>
+                <span class="pcat">IA · Python</span>
+            </article>
+            <article class="project-card reveal" id="proj-4">
+                <div class="project-thumb"><img class="shot" src="img/proj-4.jpg" alt="" onerror="this.style.display='none'"><span class="shot-num">04</span></div>
+                <h3><b>04</b>Dashboard bem estruturado</h3>
+                <p> com todos os comandos de configuração de site controle de sessões.</p>
+                <span class="pcat">Back-end · PostgreSQL 17</span>
+            </article>
+            <article class="project-card reveal" id="proj-5">
+                <div class="project-thumb"><img class="shot" src="img/bancodados.png" alt="" onerror="this.style.display='none'"><span class="shot-num">05</span></div>
+                <h3><b>05</b> Banco de Dados — LA Fitness</h3>
+                <p>34 tabelas, incluindo integração com catraca de acesso, cobranças e matrículas.</p>
+                <span class="pcat">Back-end · PostgreSQL 17</span>
+            </article>
+            <article class="project-card reveal" id="proj-6">
+                <div class="project-thumb"><img class="shot" src="img/proj-6.jpg" alt="" onerror="this.style.display='none'"><span class="shot-num">06</span></div>
+                <h3><b>06</b> Biblioteca de PDF</h3>
+                <p>Catálogo web para organização e consulta de acervo digital em HTML e CSS.</p>
+                <span class="pcat">Web · HTML &amp; CSS</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ RECONHECIMENTO ============ -->
+    <section id="stats">
+        <p class="kicker reveal" id="awards-kicker">02 / RECONHECIMENTO</p>
+        <h2 class="sectitle" id="awards-title"></h2>
+        <div class="recognition-grid">
+            <div class="reveal" id="num-10">
+                <div class="number-10">10</div>
+                <small>Etapas até aqui</small>
+            </div>
+            <div class="awards-list">
+                <div class="award-card reveal" id="award-1">
+                    <div>
+                        <h4>Ciência da Computação — UDF</h4>
+                        <p>Ingresso e início da formação em desenvolvimento</p>
+                    </div>
+                    <b>2026</b>
+                </div>
+                <div class="award-card reveal" id="award-2">
+                    <div>
+                        <h4>Dois sistemas em produção</h4>
+                        <p>Academia e salão, publicados e em uso</p>
+                    </div>
+                    <b>2026</b>
+                </div>
+                <div class="award-card reveal" id="award-3">
+                    <div>
+                        <h4>Aprovação no ENEM</h4>
+                        <p>Um ano de preparação autônoma em paralelo ao trabalho</p>
+                    </div>
+                    <b>2025</b>
+                </div>
+                <div class="award-card reveal" id="award-4">
+                    <div>
+                        <h4>Ensino médio concluído</h4>
+                        <p>Após 16 anos de interrupção nos estudos</p>
+                    </div>
+                    <b>2024</b>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROCESSO ============ -->
+    <section id="processo">
+        <p class="kicker reveal" id="raw-kicker">03 / FROM RAW TO REAL</p>
+        <h2 class="sectitle" id="raw-title"></h2>
+        <p class="desc reveal" id="raw-desc">O projeto nasceu da necessidade de reunir, em uma plataforma única, a trajetória profissional e os projetos da graduação, estruturando conteúdos de naturezas distintas com uma identidade visual coerente.</p>
+        <div class="frames">
+            <div class="frame reveal" id="frame-1"><img class="frame-img" src="img/frame-a.jpg" alt="" onerror="this.style.display='none'"><span class="rec"></span><span>VS Code · estrutura do projeto e edição do código</span></div>
+            <div class="frame reveal" id="frame-2"><img class="frame-img" src="img/frame-b.jpg" alt="" onerror="this.style.display='none'"><span>Supabase · monitoramento do banco em produção</span></div>
+        </div>
+    </section>
+
+    <!-- ============ JORNADA ============ -->
+    <section id="jornada">
+        <p class="kicker reveal" id="journey-kicker">04 / A JORNADA</p>
+        <h2 class="sectitle" id="journey-title"></h2>
+        <div class="timeline">
+            <div class="tl-item reveal" id="tl-1"><em>2003</em>
+                <div>
+                    <h4>Primeiro emprego — ajudante de pedreiro</h4><small>Aos 16 anos · construção civil</small>
+                    <p>Comecei a trabalhar aos 16 anos, no mesmo ofício do meu pai.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal" id="tl-2"><em>2008</em>
+                <div>
+                    <h4>Curso de barbeiro</h4><small>Primeira formação técnica</small>
+                    <p>Primeiro certificado técnico, em paralelo ao trabalho na construção.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal" id="tl-3"><em>2013 – 2021</em>
+                <div>
+                    <h4>Cabelereiro e negócio próprio</h4><small>Oito anos na área da beleza</small>
+                    <p>Formação em 2013 e atuação até 2021, incluindo período à frente de salão próprio.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal" id="tl-4"><em>2021 – HOJE</em>
+                <div>
+                    <h4>Setor hospitalar</h4><small>Serviços gerais · esterilização · laboratório</small>
+                    <p>Entrada na área hospitalar, progressão até a esterilização e atuação atual em laboratório de prótese.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal" id="tl-5"><em>2024</em>
+                <div>
+                    <h4>Ensino médio concluído</h4><small>Em paralelo ao trabalho integral</small>
+                    <p>Após 16 anos longe da escola, retomei os estudos e concluí a educação básica.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal" id="tl-6"><em>2025</em>
+                <div>
+                    <h4>Preparação para o ENEM</h4><small>Um ano de estudo autônomo</small>
+                    <p>Preparação integral; o ingresso acabou vindo pela via regular.</p>
+                </div>
+            </div>
+            <div class="tl-item now reveal" id="tl-7"><em>2026 – HOJE</em>
+                <div>
+                    <h4>Ciência da Computação — UDF</h4><small>1º e 2º semestres · 17 disciplinas</small>
+                    <p>Ingresso no ensino superior e início da formação em desenvolvimento.</p>
+                </div>
+            </div>
+        </div>
+        <div class="chips reveal" id="journey-chips">
+            <span class="hot">Python</span><span>C</span><span class="hot">JavaScript</span><span>HTML &amp; CSS</span>
+            <span>SQL</span><span>PostgreSQL</span><span>Git &amp; GitHub</span><span>Supabase</span><span class="hot">Vercel</span>
+        </div>
+    </section>
+
+
+    <!-- ============ O QUE EU FAÇO ============ -->
+    <section id="servicos">
+        <p class="kicker reveal" id="serv-kicker">06 / O QUE EU FAÇO</p>
+        <h2 class="sectitle" id="serv-title"></h2>
+        <div class="servicos-grid">
+            <article class="srv reveal" id="srv-1">
+                <div class="srv-ico">⌘</div>
+                <h4>Front-End</h4>
+                <p>Interfaces responsivas em HTML, CSS e JavaScript, com foco em legibilidade, acessibilidade e performance.</p>
+                <span class="pcat">HTML · CSS · JavaScript</span>
+            </article>
+            <article class="srv reveal" id="srv-2">
+                <div class="srv-ico">◈</div>
+                <h4>Back-End &amp; Automação</h4>
+                <p>Scripts e aplicações em Python e C, lógica de programação, estruturas de dados e integrações.</p>
+                <span class="pcat">Python · C · APIs</span>
+            </article>
+            <article class="srv reveal" id="srv-3">
+                <div class="srv-ico">▤</div>
+                <h4>Banco de Dados</h4>
+                <p>Modelagem lógica, projeto de esquema e políticas de segurança em PostgreSQL, com RLS em nível de linha.</p>
+                <span class="pcat">PostgreSQL · SQL · Supabase</span>
+            </article>
+            <article class="srv reveal" id="srv-4">
+                <div class="srv-ico">✦</div>
+                <h4>IA &amp; Prompt Engineering</h4>
+                <p>Estudo e aplicação de técnicas de engenharia de prompt e integração de aplicações com modelos de linguagem.</p>
+                <span class="pcat">LLMs · Prompt Engineering</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ FORMAÇÃO ============ -->
+    <section id="formacao">
+        <p class="kicker reveal" id="form-kicker">07 / FORMAÇÃO</p>
+        <h2 class="sectitle" id="form-title"></h2>
+        <div class="form-lista">
+            <div class="form-item reveal" id="form-1">
+                <em>2026 – HOJE</em>
+                <div>
+                    <h4>Ciência da Computação</h4><small>UDF — Centro Universitário · Brasília, DF · em andamento</small></div>
+            </div>
+            <div class="form-item reveal" id="form-2">
+                <em>2026</em>
+                <div>
+                    <h4>Programação de Soluções Computacionais · Programação de Computadores · Sistemas Computacionais</h4><small>1º semestre · componentes curriculares concluídos</small></div>
+            </div>
+            <div class="form-item reveal" id="form-3">
+                <em>2026</em>
+                <div>
+                    <h4>Interface e Jornada do Usuário · Engenharia de Prompt e Aplicações em IA</h4><small>1º semestre · componentes curriculares concluídos</small></div>
+            </div>
+            <div class="form-item reveal" id="form-4">
+                <em>EM CURSO</em>
+                <div>
+                    <h4>Algoritmos e Pensamento Computacional · Ciência de Dados · Desenvolvimento Front-End · Modelagem de Banco de Dados</h4><small>2º semestre · em andamento</small></div>
+            </div>
+            <div class="form-item reveal" id="form-5">
+                <em>2024</em>
+                <div>
+                    <h4>Ensino Médio</h4><small>Conclusão após 16 anos de interrupção nos estudos</small></div>
+            </div>
+            <div class="form-item reveal" id="form-6">
+                <em>2008 · 2013</em>
+                <div>
+                    <h4>Formação técnica — Barbearia e Cabelereiro</h4><small>Quatro certificados: um de barbeiro e três de cabelereiro</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTATO COM FORMULARIO ============ -->
+    <!-- ============ CONTATO ============ -->
+    <section id="contato">
+        <p class="kicker reveal" id="contact-kicker">05 / PRÓXIMA HISTÓRIA</p>
+        <h2 class="sectitle" id="contact-title"></h2>
+        <div class="contact-card reveal" id="contact-card">
+            <ul>
+                <li><small>E-mail</small><b>rodrigo-n-s@live.com</b></li>
+                <li><small>Instagram</small><b>@power_up_style</b></li>
+                <li><small>WhatsApp</small><b>+55 61 99411-2380</b></li>
+                <li><small>Base</small><b>Brasília, DF</b></li>
+                <li><small>GitHub</small><b>github.com/rodrigocode2</b></li>
+            </ul>
+            <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Mensagem enviada ✓';">
+                <div><label for="f-nome">Nome completo</label><input id="f-nome" required></div>
+                <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" required></div>
+                <div><label for="f-tipo">Assunto</label>
+                    <select id="f-tipo"><option>Trabalho de conclusão</option><option>Oportunidade profissional</option><option>Projeto em parceria</option><option>Outro</option></select>
+                </div>
+                <div><label for="f-msg">Mensagem</label><textarea id="f-msg" required></textarea></div>
+                <button type="submit">Enviar mensagem</button>
+            </form>
+            <footer>© 2026 Rodrigo Nunes dos Santos · Ciência da Computação, UDF · Trabalho de conclusão de semestre</footer>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
