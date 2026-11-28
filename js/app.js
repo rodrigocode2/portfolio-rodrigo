@@ -210,7 +210,7 @@
                 var i = 0;
                 (function passo() {
                     if (parar) { el.classList.remove("typing"); return done(); }
-                    el.textContent += texto[i];
+                    el.textContent = texto.slice(0, i + 1);
                     var no = el.firstChild;
                     if (no) {
                         var range = document.createRange();
@@ -268,6 +268,7 @@
        06 faz a ronda geral, cobrindo o que sobrar
     ----------------------------------------------- */
     var parar = false;
+    var geracao = 0; /* numero da varredura atual: uma nova cancela a antiga */
     var rodando = false;
     var montadas = [];
 
@@ -449,7 +450,7 @@
     }
 
     /* ---- MONTA A PAGINA: as 3 setas entram e constroem a secao ---- */
-    function montarPagina(pagina, seta) {
+    function montarPagina(pagina, seta, g) {
         var filas = [
             [],
             [],
@@ -472,7 +473,7 @@
         function rodarFila(ids, s) {
             var i = 0;
             return (function passo() {
-                if (i >= ids.length) return Promise.resolve();
+                if (i >= ids.length || g !== geracao) return Promise.resolve();
                 var id = ids[i++];
                 return tarefa([s, s, s], id)
                     .then(function() { return sleep(70); })
@@ -493,6 +494,7 @@
     function startFullSweep() {
         if (rodando) return;
         rodando = true;
+        var g = ++geracao;
 
         blocos.forEach(function(b) { b.classList.remove("active", "highlight"); });
         Object.keys(TEXTO).forEach(function(id) {
@@ -524,12 +526,13 @@
                 return sleep(110);
             })
             .then(function() {
-                return montarProxima(0);
+                return montarProxima(0, g);
             });
     }
 
     /* monta a secao N; quando termina, ESPERA o usuario rolar e monta a N+1 */
-    function montarProxima(n) {
+    function montarProxima(n, g) {
+        if (g !== geracao) return Promise.resolve();
         if (n >= PAGINAS.length) { finalizar(); return Promise.resolve(); }
 
         var pg = PAGINAS[n];
@@ -538,34 +541,36 @@
         irAte(pg.ids[0]);
 
         return sleep(420)
-            .then(function() { return montarPagina(pg, setas); })
+            .then(function() { return montarPagina(pg, setas, g); })
             .then(function() {
                 /* secao pronta: guarda qual ja foi montada e libera a espera */
+                if (g !== geracao) return;
                 montadas.push(pg.nome);
                 marcarProgresso();
-                return esperarRolagem(n);
+                return esperarRolagem(n, g);
             });
     }
 
     /* fica esperando o usuario rolar para a proxima secao */
-    function esperarRolagem(n) {
+    function esperarRolagem(n, g) {
         return new Promise(function(resolve) {
             var alvo = PAGINAS[n + 1];
-            if (!alvo) { setTimeout(function() { resolve(montarProxima(n + 1)); }, 900); return; }
+            if (!alvo) { setTimeout(function() { resolve(montarProxima(n + 1, g)); }, 900); return; }
 
             var inicio = window.scrollY;
             var checando = setInterval(function() {
+                if (g !== geracao) { clearInterval(checando); resolve(); return; }
                 /* rolou o bastante? entao monta a proxima */
                 var el = document.getElementById(alvo.ids[0]);
                 if (!el) {
                     clearInterval(checando);
-                    resolve(montarProxima(n + 1));
+                    resolve(montarProxima(n + 1, g));
                     return;
                 }
                 var r = el.getBoundingClientRect();
                 if (r.top < window.innerHeight * 0.72) {
                     clearInterval(checando);
-                    setTimeout(function() { resolve(montarProxima(n + 1)); }, 300);
+                    setTimeout(function() { resolve(montarProxima(n + 1, g)); }, 300);
                 }
             }, 160);
         });
@@ -577,6 +582,15 @@
         if (!bar) return;
         bar.querySelectorAll("span").forEach(function(s) {
             s.classList.toggle("done", montadas.indexOf(s.dataset.pg) > -1);
+        });
+    }
+
+    /* no fim da montagem, as 3 setas voltam para o canto e passam a orbitar */
+    function irParaODock() {
+        var c = centroDock();
+        setas.forEach(function(s, k) {
+            var a = k * 2.1;
+            animateMove(s, c.x + Math.cos(a) * 72, c.y + Math.sin(a) * 72, a * 57.3 + 90, 700);
         });
     }
 
